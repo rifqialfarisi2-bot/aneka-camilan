@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#B91C1C" />
+  <title>ANEKA CAMILAN BUDHE INTRAH - PT. Liebra Permana Semarang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #f3f4f6;
+      overscroll-behavior-y: contain;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.1); opacity: 0; }
+      100% { transform: scale(1.1); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #ef4444;
+      animation: pulseRing 2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex justify-center">
+
+  <!-- Android Mobile App Container -->
+  <div id="appShell" class="w-full max-w-md bg-white min-h-screen shadow-2xl relative flex flex-col overflow-x-hidden">
+    
+    <!-- ==================== VIEW 1: DUAL LOGIN SCREEN ==================== -->
+    <div id="loginView" class="flex-1 flex flex-col justify-between p-6 bg-gradient-to-b from-red-50 via-white to-amber-50/40">
+      <div class="pt-4 text-center">
+        <!-- App Status Pill -->
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-bold mb-4 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span id="firebaseStatusBadge">Realtime Store Aktif</span>
+        </div>
+
+        <!-- Custom Brand Logo SVG (Red & Gold Circular Emblem) -->
+        <div class="w-40 h-40 mx-auto mb-3 drop-shadow-xl animate-float" id="brandLogoContainer">
+          <!-- Injected by JS for reuse across header & invoice -->
+        </div>
+
+        <h1 class="text-xl font-extrabold text-red-900 tracking-tight leading-tight">
+          ANEKA CAMILAN<br><span class="text-amber-600">BUDHE INTRAH</span>
+        </h1>
+        <div class="mt-2 inline-flex items-center gap-1.5 bg-amber-100/90 border border-amber-300 text-amber-950 px-3 py-1.5 rounded-xl text-xs font-semibold shadow-sm">
+          <i class="fa-solid fa-location-dot text-red-600"></i>
+          <span>Area pengiriman khusus sekitar <b>PT. Liebra Permana Semarang</b></span>
+        </div>
+      </div>
+
+      <!-- Dual Login Cards -->
+      <div class="my-4 space-y-4">
+        <!-- Customer Direct Login -->
+        <div class="bg-white border-2 border-red-100 rounded-2xl p-4 shadow-md">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg shadow">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-slate-900 text-base">Pembeli / Karyawan</h2>
+              <p class="text-xs text-slate-500">Langsung pesan tanpa username & password</p>
+            </div>
+          </div>
+          <button onclick="loginAsCustomer()" class="w-full py-3.5 px-4 bg-gradient-to-r from-red-700 to-red-600 hover:from-red-800 hover:to-red-700 active:scale-[0.98] transition text-white font-bold rounded-xl shadow-lg shadow-red-600/25 flex items-center justify-center gap-2 text-sm">
+            <span>Masuk sebagai Pembeli</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Admin Login Accordion / Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <button onclick="toggleAdminLoginForm()" class="w-full flex items-center justify-between text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-base shadow-sm">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-slate-800 text-sm">Login Admin Toko</h2>
+                <p class="text-[11px] text-slate-500">Kelola foto menu, inbox pesanan & akun</p>
+              </div>
+            </div>
+            <i id="adminChevron" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+          </button>
+
+          <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="hidden mt-4 pt-3 border-t border-slate-100 space-y-3">
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] text-amber-900 flex items-center justify-between">
+              <span><i class="fa-solid fa-circle-info mr-1 text-amber-600"></i> Default: <b id="hintUser">admin</b> / <b id="hintPass">admin123</b></span>
+              <button type="button" onclick="fillDefaultAdmin()" class="text-red-700 font-bold underline">Isi Otomatis</button>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Username Admin</label>
+              <input type="text" id="adminUsernameInput" required placeholder="Masukkan username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Password Admin</label>
+              <div class="relative">
+                <input type="password" id="adminPasswordInput" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600 pr-10" />
+                <button type="button" onclick="togglePasswordVisibility('adminPasswordInput')" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] transition text-white font-bold rounded-xl text-sm shadow">
+              Masuk Dashboard Admin
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Hosting Export Utility Footer -->
+      <div class="text-center pt-2 pb-1">
+        <p class="text-[11px] text-slate-400 mb-2">Siap deploy ke GitHub Pages atau Firebase Hosting:</p>
+        <div class="flex justify-center gap-2">
+          <button onclick="downloadStandaloneHTML()" class="px-3 py-1.5 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-700 text-[11px] font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-brands fa-github"></i> Unduh HTML (GitHub)
+          </button>
+          <button onclick="downloadFirebaseBundle()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-fire"></i> Paket Firebase Hosting
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: CUSTOMER SHOP SCREEN ==================== -->
+    <div id="customerView" class="hidden flex-1 flex flex-col pb-28 bg-slate-50">
+      <!-- Android Sticky AppBar -->
+      <header class="sticky top-0 z-30 bg-gradient-to-r from-red-800 via-red-700 to-red-800 text-white px-4 pt-3 pb-3.5 shadow-lg rounded-b-2xl">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="headerLogoSmall" class="w-10 h-10 shrink-0 bg-white rounded-full p-0.5 shadow"></div>
+            <div class="min-w-0">
+              <h1 class="font-extrabold text-sm tracking-tight truncate">ANEKA CAMILAN BUDHE INTRAH</h1>
+              <p class="text-[10px] text-amber-200 truncate flex items-center gap-1">
+                <i class="fa-solid fa-motorcycle"></i> Khusus sekitar PT. Liebra Permana Semarang
+              </p>
+            </div>
+          </div>
+          <button onclick="logoutToHome()" title="Ganti Akun" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center gap-1 shrink-0 transition">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- AI AGENT "MAS ARDIAN" DAILY MOTIVATOR CARD -->
+      <section class="px-4 pt-3">
+        <div class="bg-gradient-to-br from-amber-50 via-white to-red-50 border border-amber-300/80 rounded-2xl p-3.5 shadow-sm relative overflow-hidden">
+          <div class="flex items-start gap-3">
+            <!-- Mas Ardian Avatar -->
+            <div class="relative shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-amber-500 p-0.5 shadow-md">
+                <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-red-700 font-extrabold text-lg">
+                  <i class="fa-solid fa-headset"></i>
+                </div>
+              </div>
+              <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-emerald-600 text-white text-[9px] font-bold rounded-full border border-white">LIVE</span>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <div>
+                  <span class="text-xs font-extrabold text-red-800 flex items-center gap-1">
+                    Mas Ardian <span class="text-[10px] font-semibold px-1.5 py-0.2 bg-amber-200 text-amber-950 rounded-md">AI Sales</span>
+                  </span>
+                  <p id="ardianDateLabel" class="text-[10px] text-slate-500 font-medium"></p>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="simulateNextDayArdian()" title="Simulasi Ganti Hari (Uji Update Deskripsi Harian)" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-bold transition flex items-center gap-1">
+                    <i class="fa-solid fa-calendar-day"></i> +1 Hari
+                  </button>
+                  <button onclick="openArdianChatModal()" class="px-2 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold transition flex items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-comments"></i> Tanya
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dynamic Daily Persuasive Message -->
+              <div id="ardianDailySpeech" class="mt-2 text-xs text-slate-700 leading-relaxed bg-white/90 p-2.5 rounded-xl border border-amber-200/70 shadow-inner">
+                Memuat sapaan hangat Mas Ardian...
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Category Filter Pills -->
+      <section class="px-4 pt-3 sticky top-[62px] z-20 bg-slate-50/95 backdrop-blur-sm pb-2">
+        <div class="relative mb-2.5">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+          <input type="text" id="menuSearchInput" oninput="renderCustomerMenu()" placeholder="Cari K.Goyang, Kue Lempit, Tumpi, Peyek, Widaran..." class="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-red-500 shadow-sm" />
+        </div>
+        <div id="categoryFilterBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Category chips rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- Product List (Grouped by 7 Snack Types with 1, 1/2, 1/4 Size Selectors) -->
+      <main id="customerMenuContainer" class="px-4 space-y-3.5 mt-1">
+        <!-- Product cards injected here -->
+      </main>
+
+      <!-- Floating Bottom Cart Bar -->
+      <div id="floatingCartBar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md px-4 pb-4 pt-2 bg-gradient-to-t from-slate-100 via-slate-100/95 to-transparent z-30 hidden">
+        <div class="bg-slate-900 text-white rounded-2xl p-3.5 shadow-2xl flex items-center justify-between gap-3 border border-slate-700">
+          <div onclick="openCartDetailDrawer()" class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+            <div class="relative w-11 h-11 rounded-xl bg-red-600 flex items-center justify-center text-lg shrink-0 pulse-ring">
+              <i class="fa-solid fa-basket-shopping"></i>
+              <span id="cartTotalQtyBadge" class="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-950 text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-300 flex items-center gap-1">
+                <span>Total Keranjang</span>
+                <i class="fa-solid fa-chevron-up text-[9px]"></i>
+              </p>
+              <p id="cartTotalPriceLabel" class="font-extrabold text-base text-amber-400 truncate">Rp 0</p>
+            </div>
+          </div>
+          <button onclick="openCheckoutModal()" class="px-5 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 active:scale-95 transition text-white font-extrabold text-xs rounded-xl shadow-lg flex items-center gap-2 shrink-0">
+            <span>Checkout</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: ADMIN DASHBOARD SCREEN ==================== -->
+    <div id="adminView" class="hidden flex-1 flex flex-col bg-slate-50 pb-8">
+      <!-- Admin Header -->
+      <header class="sticky top-0 z-30 bg-slate-900 text-white px-4 py-3.5 shadow-lg rounded-b-2xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div id="adminHeaderLogo" class="w-9 h-9 bg-white rounded-full p-0.5"></div>
+            <div>
+              <h1 class="font-extrabold text-sm text-amber-400">ADMIN BUDHE INTRAH</h1>
+              <p class="text-[10px] text-slate-300">Panel Kontrol Realtime & Inbox Pesanan</p>
+            </div>
+          </div>
+          <button onclick="logoutToHome()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-power-off"></i> Keluar
+          </button>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="grid grid-cols-3 gap-1.5 mt-3 bg-slate-800 p-1 rounded-xl">
+          <button onclick="switchAdminTab('inbox')" id="tabBtnInbox" class="py-2 rounded-lg text-xs font-bold bg-red-600 text-white transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-inbox"></i>
+            <span>Inbox</span>
+            <span id="adminInboxCountBadge" class="px-1.5 py-0.2 bg-amber-400 text-slate-950 rounded-full text-[10px] font-extrabold">0</span>
+          </button>
+          <button onclick="switchAdminTab('photos')" id="tabBtnPhotos" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-camera"></i>
+            <span>Foto Menu</span>
+          </button>
+          <button onclick="switchAdminTab('account')" id="tabBtnAccount" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>Akun & Host</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: REALTIME INBOX ORDERS -->
+      <div id="adminTabInbox" class="p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-slate-800 text-sm flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Pesanan Masuk Realtime
+          </h2>
+          <span class="text-[11px] text-slate-500" id="totalRevenueSummary">Omzet: Rp 0</span>
+        </div>
+        <div id="adminOrdersList" class="space-y-3">
+          <!-- Order cards rendered here -->
+        </div>
+      </div>
+
+      <!-- TAB 2: UPLOAD FOTO MAKANAN PER NAMA MAKANAN -->
+      <div id="adminTabPhotos" class="hidden p-4 space-y-3">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900">
+          <p class="font-bold mb-0.5"><i class="fa-solid fa-image mr-1 text-amber-600"></i> Upload Foto Berdasarkan Nama Makanan</p>
+          <p class="text-[11px] text-amber-800">Foto yang diunggah otomatis diterapkan ke semua varian ukuran (1, 1/2, 1/4) dan langsung tampil di HP pembeli secara realtime.</p>
+        </div>
+        <div id="adminPhotoManagerList" class="space-y-3">
+          <!-- 7 food groups photo upload cards -->
+        </div>
+      </div>
+
+      <!-- TAB 3: EDIT USERNAME & PASSWORD ADMIN + HOSTING DOWNLOAD -->
+      <div id="adminTabAccount" class="hidden p-4 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <h3 class="font-extrabold text-slate-800 text-sm mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-key text-red-600"></i> Ubah Username & Password Admin
+          </h3>
+          <p class="text-xs text-slate-500 mb-3">Perubahan tersimpan secara realtime ke database toko.</p>
+          <form onsubmit="handleUpdateAdminCredentials(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Username Baru</label>
+              <input type="text" id="newAdminUser" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru</label>
+              <input type="text" id="newAdminPass" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600" />
+            </div>
+            <button type="submit" class="w-full py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-xl text-sm shadow">
+              Simpan Perubahan Akun
+            </button>
+          </form>
+        </div>
+
+        <!-- Export Files for Firebase & GitHub Hosting -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <h3 class="font-extrabold text-slate-800 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up text-amber-600"></i> Unduh File Siap Hosting
+          </h3>
+          <p class="text-xs text-slate-500">Unduh file aplikasi siap pakai untuk diunggah ke GitHub Pages atau Firebase Hosting (`aneka-camilan2`).</p>
+          <button onclick="downloadStandaloneHTML()" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2">
+            <i class="fa-brands fa-github text-base"></i> Unduh index.html (Siap GitHub Hosting)
+          </button>
+          <button onclick="downloadFirebaseBundle()" class="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-xl text-xs flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-zipper text-base"></i> Unduh Paket Firebase Hosting (.zip)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CHECKOUT & POP-UP KALENDER ==================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 shadow-2xl animate-slideUp">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="font-extrabold text-base text-slate-900">Checkout Pesanan</h2>
+            <p class="text-[11px] text-red-700 font-semibold"><i class="fa-solid fa-location-dot"></i> Pengiriman sekitar PT. Liebra Permana Semarang</p>
+          </div>
+          <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Ringkasan Item Keranjang -->
+        <div class="my-3 bg-slate-50 rounded-2xl p-3 border border-slate-200/80">
+          <p class="text-xs font-bold text-slate-700 mb-2">Ringkasan Belanja:</p>
+          <div id="checkoutCartSummaryList" class="space-y-1.5 max-h-32 overflow-y-auto text-xs"></div>
+          <div class="mt-2 pt-2 border-t border-slate-200 flex justify-between items-center font-extrabold text-sm text-red-800">
+            <span>Total Bayar</span>
+            <span id="checkoutModalTotal">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Form Data Pembeli -->
+        <form id="checkoutForm" onsubmit="processCheckoutOrder(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pembeli <span class="text-red-600">*</span></label>
+            <input type="text" id="buyerNameInput" required placeholder="Contoh: Mbak Siti (Sewing Line 4)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Alamat / Bagian Pengiriman <span class="text-red-600">*</span></label>
+            <textarea id="buyerAddressInput" rows="2" required placeholder="Contoh: Pos Satpam / Kantin PT. Liebra Permana Semarang / Kos Jl. Raya..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600"></textarea>
+          </div>
+
+          <!-- Request Pengiriman (Pop-up Kalender) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Request Pengiriman (Hari, Tanggal, Bulan, Tahun) <span class="text-red-600">*</span></label>
+            <button type="button" onclick="openCalendarPopup()" class="w-full px-3.5 py-3 rounded-xl border-2 border-amber-400 bg-amber-50/70 hover:bg-amber-100/70 text-left flex items-center justify-between transition">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-calendar-days text-red-600 text-base"></i>
+                <span id="selectedDeliveryDateText" class="text-xs font-bold text-slate-800">Pilih Tanggal Pengiriman...</span>
+              </div>
+              <span class="text-[11px] font-bold text-red-700 bg-white px-2 py-0.5 rounded-lg shadow-xs">Buka Kalender</span>
+            </button>
+            <input type="hidden" id="deliveryDateHidden" required />
+          </div>
+
+          <button type="submit" id="submitOrderBtn" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 active:scale-[0.98] transition text-white font-extrabold rounded-2xl shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 text-sm mt-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Beli & Kirim Invoice ke WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== POP-UP KALENDER INTERAKTIF ==================== -->
+    <div id="calendarPopupModal" class="fixed inset-0 z-[60] bg-black/65 hidden flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl border border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <button type="button" onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="text-center">
+            <h3 id="calendarMonthYearTitle" class="font-extrabold text-sm text-slate-900">November 2026</h3>
+            <p class="text-[10px] text-slate-500">Pilih jadwal antar sekitar PT. Liebra Permana</p>
+          </div>
+          <button type="button" onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Nama Hari -->
+        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-500 mb-1.5">
+          <div class="text-red-600">Min</div>
+          <div>Sen</div>
+          <div>Sel</div>
+          <div>Rab</div>
+          <div>Kam</div>
+          <div>Jum</div>
+          <div>Sab</div>
+        </div>
+
+        <!-- Grid Tanggal -->
+        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 text-center">
+          <!-- Days rendered by JS -->
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end gap-2">
+          <button type="button" onclick="closeCalendarPopup()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: INVOICE PREVIEW & WHATSAPP REDIRECT ==================== -->
+    <div id="invoiceModal" class="fixed inset-0 z-[70] bg-black/75 hidden flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl my-auto">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+            <i class="fa-solid fa-circle-check"></i> Invoice Siap Dilampirkan
+          </span>
+          <button onclick="closeInvoiceModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Rendered Invoice Image Preview -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 mb-3 shadow-inner">
+          <img id="invoicePreviewImg" alt="Invoice Aneka Camilan Budhe Intrah" class="w-full h-auto block" />
+        </div>
+
+        <div class="space-y-2">
+          <a id="downloadInvoiceBtn" download="Invoice-Budhe-Intrah.png" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-download"></i> Unduh File Invoice (PNG)
+          </a>
+          <a id="directWhatsAppBtn" target="_blank" rel="noopener" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg">
+            <i class="fa-brands fa-whatsapp text-base"></i> Kirim Chat & Invoice ke 083146644126
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: TANYA AI AGENT "MAS ARDIAN" ==================== -->
+    <div id="ardianChatModal" class="fixed inset-0 z-50 bg-black/60 hidden flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 shadow-2xl max-h-[85vh] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900">Tanya Mas Ardian</h3>
+              <p class="text-[11px] text-emerald-600 font-semibold">AI Asisten Camilan Budhe Intrah</p>
+            </div>
+          </div>
+          <button onclick="closeArdianChatModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="ardianChatHistory" class="flex-1 overflow-y-auto py-3 space-y-2.5 min-h-[200px] max-h-[320px]">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-slate-800">
+            Halo Kak! Saya <b>Mas Ardian</b>. Mau cari camilan yang gurih renyah buat teman kerja di PT. Liebra Permana atau oleh-oleh di rumah? Tanyakan saja ke saya!
+          </div>
+        </div>
+
+        <!-- Quick Prompt Chips -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar py-2">
+          <button onclick="askArdianQuick('Rekomendasi camilan paling best seller untuk istirahat kerja!')" class="shrink-0 px-2.5 py-1 rounded-full bg-red-50 text-red-800 border border-red-200 text-[11px] font-semibold">🔥 Paling Laris</button>
+          <button onclick="askArdianQuick('Bedanya K.Goyang Ori dan K.Goyang Gurih apa Mas Ardian?')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-semibold">🤔 K.Goyang Ori vs Gurih</button>
+          <button onclick="askArdianQuick('Pilih ukuran 1/4, 1/2, atau 1 Kg yang paling hemat?')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-[11px] font-semibold">💰 Paket Hemat</button>
+        </div>
+
+        <form onsubmit="handleArdianChatSubmit(event)" class="flex gap-2 pt-2 border-t border-slate-100">
+          <input type="text" id="ardianChatInput" required placeholder="Ketik pertanyaan ke Mas Ardian..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-red-600" />
+          <button type="submit" id="ardianSendBtn" class="px-4 py-2.5 bg-red-700 hover:bg-red-800 text-white rounded-xl font-bold text-xs">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+      <div id="toastContent" class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 border border-slate-700"></div>
+    </div>
+
+    <!-- Hidden Canvas for Generating Official Invoice PNG -->
+    <canvas id="invoiceCanvas" width="720" height="1080" class="hidden"></canvas>
+  </div>
+
+  <!-- Firebase Realtime Database SDK & App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getDatabase, ref, set, push, onValue, update } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    // Firebase Configuration provided by user
+    const firebaseConfig = {
+      apiKey: "AIzaSyCqd0Y9cBz7yN-a7zx7zpc8CgqQ5cLV7UE",
+      authDomain: "aneka-camilan2.firebaseapp.com",
+      databaseURL: "https://aneka-camilan2-default-rtdb.firebaseio.com",
+      projectId: "aneka-camilan2",
+      storageBucket: "aneka-camilan2.firebasestorage.app",
+      messagingSenderId: "860857387822",
+      appId: "1:860857387822:web:6fce01b716e8be95e148bf",
+      measurementId: "G-W257DBBNRN"
+    };
+
+    let rtdb = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      rtdb = getDatabase(app);
+    } catch (e) {
+      console.warn("Firebase init fallback mode:", e);
+    }
+
+    // Expose Realtime DB helpers to window
+    window.fbSync = {
+      connected: false,
+      saveCredentials: async (creds) => {
+        if (rtdb) {
+          try { await set(ref(rtdb, 'budhe_intrah/admin_creds'), creds); } catch (e) {}
+        }
+      },
+      saveFoodPhoto: async (artKey, dataUrl) => {
+        if (rtdb) {
+          try { await set(ref(rtdb, `budhe_intrah/food_photos/${artKey}`), dataUrl); } catch (e) {}
+        }
+      },
+      pushOrder: async (orderObj) => {
+        if (rtdb) {
+          try {
+            const newOrderRef = push(ref(rtdb, 'budhe_intrah/orders'));
+            orderObj.firebaseKey = newOrderRef.key;
+            await set(newOrderRef, orderObj);
+          } catch (e) {}
+        }
+      },
+      updateOrderStatus: async (firebaseKey, orderId, status) => {
+        if (rtdb && firebaseKey) {
+          try { await update(ref(rtdb, `budhe_intrah/orders/${firebaseKey}`), { status }); } catch (e) {}
+        }
+      }
+    };
+
+    if (rtdb) {
+      // Listen to connection status
+      onValue(ref(rtdb, '.info/connected'), (snap) => {
+        const isConn = snap.val() === true;
+        window.fbSync.connected = isConn;
+        const badge = document.getElementById('firebaseStatusBadge');
+        if (badge) badge.textContent = isConn ? 'Firebase Realtime Terhubung' : 'Mode Sinkronisasi Lokal';
+      });
+
+      // Listen to realtime Admin Credentials
+      onValue(ref(rtdb, 'budhe_intrah/admin_creds'), (snap) => {
+        const val = snap.val();
+        if (val && val.username && val.password) {
+          window.appState.adminCreds = val;
+          window.updateAdminHintUI();
+        }
+      });
+
+      // Listen to realtime Food Photos
+      onValue(ref(rtdb, 'budhe_intrah/food_photos'), (snap) => {
+        const val = snap.val();
+        if (val) {
+          window.appState.foodPhotos = { ...window.appState.foodPhotos, ...val };
+          window.renderCustomerMenu();
+          window.renderAdminPhotoManager();
+        }
+      });
+
+      // Listen to realtime Orders Inbox
+      onValue(ref(rtdb, 'budhe_intrah/orders'), (snap) => {
+        const val = snap.val();
+        if (val) {
+          const list = Object.values(val).sort((a, b) => b.timestamp - a.timestamp);
+          window.appState.orders = list;
+          window.renderAdminOrders();
+        }
+      });
+    }
+  </script>
+
+  <script>
+    // ==================== 1. EMBEDDED SVG BRAND LOGO (SHARP VECTOR) ====================
+    const BRAND_LOGO_SVG = `
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <path id="topArc" d="M 46,150 A 104,104 0 1,1 254,150" />
+          <path id="subTopArc" d="M 74,150 A 76,76 0 1,1 226,150" />
+          <path id="bottomArc" d="M 42,155 A 108,108 0 0,0 258,155" />
+        </defs>
+        <!-- Outer White & Red Rings -->
+        <circle cx="150" cy="150" r="146" fill="#ffffff"/>
+        <circle cx="150" cy="150" r="140" fill="#B80C09"/>
+        <circle cx="150" cy="150" r="133" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+        <circle cx="150" cy="150" r="95" fill="#ffffff"/>
+        <!-- Dashed Inner Accent -->
+        <path d="M 65,165 A 86,86 0 0,0 235,165" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="8,6"/>
+        <!-- Side White Pills -->
+        <rect x="20" y="133" width="66" height="32" rx="16" fill="#ffffff"/>
+        <rect x="214" y="133" width="66" height="32" rx="16" fill="#ffffff"/>
+        <text x="53" y="153" text-anchor="middle" fill="#B80C09" font-weight="900" font-size="13" letter-spacing="0.5">RENYAH</text>
+        <text x="247" y="153" text-anchor="middle" fill="#B80C09" font-weight="900" font-size="13" letter-spacing="0.5">GURIH</text>
+        <!-- Curved Top Title -->
+        <text fill="#ffffff" font-weight="900" font-size="25" letter-spacing="1.5">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">ANEKA CAMILAN</textPath>
+        </text>
+        <text fill="#B80C09" font-weight="800" font-size="11.5" letter-spacing="0.8">
+          <textPath href="#subTopArc" startOffset="50%" text-anchor="middle">SNACK DAN KUE KERING</textPath>
+        </text>
+        <!-- Curved Bottom Title -->
+        <text fill="#ffffff" font-weight="900" font-size="24" letter-spacing="1.5">
+          <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">BUDHE INTRAH</textPath>
+        </text>
+        <!-- Center Kembang Goyang Golden Illustration -->
+        <circle cx="150" cy="150" r="62" fill="#B80C09"/>
+        <circle cx="150" cy="150" r="57" fill="#ffffff"/>
+        <g transform="translate(150,150)">
+          <path d="M0,-46 C14,-46 22,-36 33,-33 C42,-22 46,-14 46,0 C46,14 42,22 33,33 C22,42 14,46 0,46 C-14,46 -22,42 -33,33 C-42,22 -46,14 -46,0 C-46,-14 -42,-22 -33,-33 C-22,-36 -14,-46 0,-46 Z" fill="#F59E0B" stroke="#92400E" stroke-width="3"/>
+          <circle cx="0" cy="0" r="36" fill="none" stroke="#FDE68A" stroke-width="3"/>
+          <!-- Petals Cutout -->
+          <g fill="#FFFBEB" stroke="#B45309" stroke-width="2">
+            <path d="M-6,-10 L-14,-30 Q0,-36 14,-30 L6,-10 Z"/>
+            <path d="M-6,-10 L-14,-30 Q0,-36 14,-30 L6,-10 Z" transform="rotate(45)"/>
+            <path d="M-6,-10 L-14,-30 Q0,-36 14,-30 L6,-10 Z" transform="rotate(90)"/>
+            <path d="M-6,-10 L-14,-30 Q0,-36 14,-30 L6,-10 Z" transform="rotate(135)"/>
+            <path d="M-6,-10 L-14,-30 Q0,-36 14,-30 L6,-10 Z" transform="rotate(180)"/>
+            <path d="M-6,-10 L-14,-30 Q0,-36 14,-30 L6,-10 Z" transform="rotate(225)"/>
+            <path d="M-6,-10 L-14,-30 Q0,-36 14,-30 L6,-10 Z" transform="rotate(270)"/>
+            <path d="M-6,-10 L-14,-30 Q0,-36 14,-30 L6,-10 Z" transform="rotate(315)"/>
+          </g>
+          <circle cx="0" cy="0" r="6" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+        </g>
+      </svg>
+    `;
+
+    // ==================== 2. CATALOG DATA (EXACT 21 ITEMS / 7 SNACK TYPES) ====================
+    const RAW_MENU_ITEMS = [
+      { style: 'KG1', art: 'K.GOYANG ORI', qty: '1', price: 53000 },
+      { style: 'KG2', art: 'K.GOYANG ORI', qty: '1/2', price: 28000 },
+      { style: 'KG4', art: 'K.GOYANG ORI', qty: '1/4', price: 16000 },
+      { style: 'KL1', art: 'KUE LEMPIT', qty: '1', price: 53000 },
+      { style: 'KL2', art: 'KUE LEMPIT', qty: '1/2', price: 28000 },
+      { style: 'KL4', art: 'KUE LEMPIT', qty: '1/4', price: 16000 },
+      { style: 'TM1', art: 'TUMPI', qty: '1', price: 53000 },
+      { style: 'TM2', art: 'TUMPI', qty: '1/2', price: 28000 },
+      { style: 'TM4', art: 'TUMPI', qty: '1/4', price: 16000 },
+      { style: 'KGR1', art: 'K.GOYANG GURIH', qty: '1', price: 53000 },
+      { style: 'KGR2', art: 'K.GOYANG GURIH', qty: '1/2', price: 28000 },
+      { style: 'KGR4', art: 'K.GOYANG GURIH', qty: '1/4', price: 16000 },
+      { style: 'PYK1', art: 'PEYEK KACANG', qty: '1', price: 63000 },
+      { style: 'PYK2', art: 'PEYEK KACANG', qty: '1/2', price: 33000 },
+      { style: 'PYK4', art: 'PEYEK KACANG', qty: '1/4', price: 18000 },
+      { style: 'WDR1', art: 'WIDARAN', qty: '1', price: 68000 },
+      { style: 'WDR2', art: 'WIDARAN', qty: '1/2', price: 36000 },
+      { style: 'WDR4', art: 'WIDARAN', qty: '1/4', price: 20000 },
+      { style: 'PYKC1', art: 'PEYEK CABE', qty: '1', price: 53000 },
+      { style: 'PYKC2', art: 'PEYEK CABE', qty: '1/2', price: 28000 },
+      { style: 'PYKC4', art: 'PEYEK CABE', qty: '1/4', price: 16000 }
+    ];
+
+    const FOOD_GROUPS = [
+      { key: 'K_GOYANG_ORI', art: 'K.GOYANG ORI', badge: 'Best Seller', color: '#F59E0B', icon: '🌼', baseNote: 'Kembang goyang original manis-renyah klasik resep asli Budhe Intrah.' },
+      { key: 'KUE_LEMPIT', art: 'KUE LEMPIT', badge: 'Favorit Kantor', color: '#D97706', icon: '🥟', baseNote: 'Kue semprong lipat renyah lumer di mulut, harum santan & wijen.' },
+      { key: 'TUMPI', art: 'TUMPI', badge: 'Kriuk Kacang Hijau', color: '#65A30D', icon: '🌿', baseNote: 'Rempeyek kacang hijau bertabur bumbu daun jeruk wangi menggoda.' },
+      { key: 'K_GOYANG_GURIH', art: 'K.GOYANG GURIH', badge: 'Anti Eneg', color: '#EA580C', icon: '✨', baseNote: 'Varian gurih asin pas di lidah, teman ngemil anti ngantuk saat kerja.' },
+      { key: 'PEYEK_KACANG', art: 'PEYEK KACANG', badge: 'Kacang Melimpah', color: '#B45309', icon: '🥜', baseNote: 'Tipis, super kriuk dengan kacang tanah pilihan melimpah di setiap keping.' },
+      { key: 'WIDARAN', art: 'WIDARAN', badge: 'Premium Keju/Manis', color: '#CA8A04', icon: '🥖', baseNote: 'Kue telur gabus widaran renyah empuk, bikin susah berhenti ngunyah.' },
+      { key: 'PEYEK_CABE', art: 'PEYEK CABE', badge: 'Pedas Nampol', color: '#DC2626', icon: '🌶️', baseNote: 'Sensasi pedas gurih cabai rawit asli yang bikin mata melek seketika!' }
+    ];
+
+    // Generate crisp illustrated fallback food artwork if Admin hasn't uploaded custom photo yet
+    function getDefaultFoodSVG(art, color, emoji) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FEF3C7"/>
+            <stop offset="100%" stop-color="${color}33"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="220" fill="url(#g)"/>
+        <circle cx="160" cy="95" r="56" fill="#ffffff" opacity="0.85"/>
+        <text x="160" y="112" font-size="52" text-anchor="middle">${emoji}</text>
+        <rect x="45" y="166" width="230" height="32" rx="16" fill="#991B1B"/>
+        <text x="160" y="186" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="13" text-anchor="middle">${art}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // ==================== 3. APPLICATION STATE ====================
+    window.appState = {
+      adminCreds: JSON.parse(localStorage.getItem('bi_admin_creds') || '{"username":"admin","password":"admin123"}'),
+      foodPhotos: JSON.parse(localStorage.getItem('bi_food_photos') || '{}'),
+      orders: JSON.parse(localStorage.getItem('bi_orders') || '[]'),
+      cart: {}, // { style: quantityCount }
+      selectedSizes: {}, // { art: '1' | '1/2' | '1/4' }
+      activeCategory: 'SEMUA',
+      dayOffset: 0, // For daily AI Agent refresh & simulation
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      selectedDelivery: null
+    };
+
+    // Default size selection to '1/4' or '1/2' for easy browsing
+    FOOD_GROUPS.forEach(g => { window.appState.selectedSizes[g.art] = '1/2'; });
+
+    // ==================== 4. AI AGENT "MAS ARDIAN" ENGINE ====================
+    const DAILY_PERSUASIVE_TEMPLATES = [
+      (dayName, dateStr) => `Halo rekan-rekan <b>PT. Liebra Permana Semarang</b>! Hari <b>${dayName}, ${dateStr}</b> paling pas ditemani kriuknya <b>K.Goyang Ori & Peyek Kacang Budhe Intrah</b>. Cocok banget buat teman istirahat shift atau dibawa pulang buat keluarga. Yuk amankan stokmu sebelum kehabisan!`,
+      (dayName, dateStr) => `Selamat hari <b>${dayName} (${dateStr})</b>! Biar kerja makin semangat dan anti ngantuk di area <b>PT. Liebra Permana</b>, cobain <b>Peyek Cabe & Tumpi</b> yang kriuknya bikin nagih! Bisa pilih ukuran 1/4, 1/2, atau 1 Kg langsung antar ke lokasimu!`,
+      (dayName, dateStr) => `Spesial <b>${dayName}, ${dateStr}</b>! Budhe Intrah baru saja menggoreng <b>Widaran & Kue Lempit</b> hangat-renyah! Buat teman-teman PT. Liebra Permana Semarang, pesan sekarang mumpung masih fresh dari wajan. Klik (+) dan checkout sekarang ya!`,
+      (dayName, dateStr) => `Assalamualaikum & semangat pagi <b>${dayName}, ${dateStr}</b>! Lagi butuh camilan gurih buat stok di kos atau meja kerja sekitar <b>PT. Liebra Permana</b>? <b>K.Goyang Gurih & Peyek Kacang</b> siap menemani harimu. Harga hemat mulai Rp 16.000 aja!`,
+      (dayName, dateStr) => `Happy <b>${dayName}, ${dateStr}</b>! Jangan biarkan jam istirahat di <b>PT. Liebra Permana Semarang</b> terasa sepi tanpa kriuknya <b>Aneka Camilan Budhe Intrah</b>. Pilih ukuran favoritmu sekarang, pesanan langsung diantar sesuai jadwal yang kamu mau!`
+    ];
+
+    function getSimulatedDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + window.appState.dayOffset);
+      return d;
+    }
+
+    function formatIndonesianDate(dateObj) {
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      return {
+        dayName: days[dateObj.getDay()],
+        dayNum: dateObj.getDate(),
+        monthName: months[dateObj.getMonth()],
+        year: dateObj.getFullYear(),
+        fullText: `${days[dateObj.getDay()]}, ${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`
+      };
+    }
+
+    function updateMasArdianDaily() {
+      const targetDate = getSimulatedDate();
+      const info = formatIndonesianDate(targetDate);
+      const daySeed = Math.floor(targetDate.getTime() / (1000 * 60 * 60 * 24));
+      const templateIdx = Math.abs(daySeed) % DAILY_PERSUASIVE_TEMPLATES.length;
+
+      document.getElementById('ardianDateLabel').textContent = `Edisi ${info.fullText}`;
+      document.getElementById('ardianDailySpeech').innerHTML = DAILY_PERSUASIVE_TEMPLATES[templateIdx](info.dayName, `${info.dayNum} ${info.monthName} ${info.year}`);
+    }
+
+    window.simulateNextDayArdian = function() {
+      window.appState.dayOffset += 1;
+      updateMasArdianDaily();
+      renderCustomerMenu();
+      showToast('✨ Mas Ardian memperbarui promo harian!');
+    };
+
+    // Dynamic persuasive pitch per menu card depending on the current day
+    function getItemDailyPitch(art) {
+      const targetDate = getSimulatedDate();
+      const dayIdx = targetDate.getDay();
+      const pitches = {
+        'K.GOYANG ORI': [
+          'Manis renyahnya pas banget buat teman ngeteh sore sepulang kerja!',
+          'Best seller di PT. Liebra Permana! Sekali gigit langsung kriuk!',
+          'Rasa klasik autentik Budhe Intrah, wajib masuk keranjang hari ini!'
+        ],
+        'KUE LEMPIT': [
+          'Tipis berlapis, harum santan, lumer renyah di setiap gigitan!',
+          'Camilan favorit buat sharing bareng teman satu line kerja!',
+          'Tekstur super renyah, cocok buat oleh-oleh keluarga di rumah!'
+        ],
+        'TUMPI': [
+          'Taburan kacang hijau & daun jeruknya wangi banget, bikin nagih!',
+          'Gurih alami kacang hijau pilihan, teman ngemil sehat & kriuk!',
+          'Stok hari ini baru matang, aromanya menggoda selera!'
+        ],
+        'K.GOYANG GURIH': [
+          'Suka yang gurih-asin? Varian ini juara banget, anti eneg!',
+          'Teman setia lembur & istirahat shift di PT. Liebra Permana!',
+          'Renyahnya tahan lama, pas buat stok camilan di kos!'
+        ],
+        'PEYEK KACANG': [
+          'Kacang tanahnya melimpah ruah, renyah maksimal tanpa keras!',
+          'Primadona pecinta peyek! Cocok buat camilan maupun lauk makan!',
+          'Digoreng dengan minyak bersih, warna keemasan menggoda!'
+        ],
+        'WIDARAN': [
+          'Kue widaran renyah empuk favorit semua usia, buruan amankan!',
+          'Bentuknya cantik, rasanya gurih manis pas di lidah!',
+          'Camilan spesial Budhe Intrah yang selalu cepat habis tiap hari!'
+        ],
+        'PEYEK CABE': [
+          'Pedas nampol cabai asli! Dijamin langsung melek & semangat kerja!',
+          'Kombinasi kriuk peyek & sensasi pedas gurih yang bikin ketagihan!',
+          'Favorit pecinta pedas di sekitar PT. Liebra Permana Semarang!'
+        ]
+      };
+      const list = pitches[art] || ['Renyah, gurih, buatan Budhe Intrah siap antar!'];
+      return list[dayIdx % list.length];
+    }
+
+    // Interactive Chat with Mas Ardian (Gemini API with Smart Local Fallback)
+    window.openArdianChatModal = () => document.getElementById('ardianChatModal').classList.remove('hidden');
+    window.closeArdianChatModal = () => document.getElementById('ardianChatModal').classList.add('hidden');
+
+    window.askArdianQuick = (text) => {
+      document.getElementById('ardianChatInput').value = text;
+      handleArdianChatSubmit(new Event('submit'));
+    };
+
+    window.handleArdianChatSubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('ardianChatInput');
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+      input.value = '';
+
+      const historyBox = document.getElementById('ardianChatHistory');
+      historyBox.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-red-700 text-white rounded-2xl rounded-tr-xs px-3.5 py-2 text-xs max-w-[82%] shadow-xs">${escapeHtml(userMsg)}</div>
+        </div>
+      `;
+      const loadingId = 'ardian_load_' + Date.now();
+      historyBox.innerHTML += `
+        <div id="${loadingId}" class="flex justify-start">
+          <div class="bg-slate-100 text-slate-600 rounded-2xl px-3.5 py-2 text-xs italic">Mas Ardian sedang mengetik...</div>
+        </div>
+      `;
+      historyBox.scrollTop = historyBox.scrollHeight;
+
+      let replyText = '';
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          systemInstruction: {
+            parts: [{ text: "Kamu adalah Mas Ardian, asisten penjualan AI ramah, hangat, persuasif, dan antusias untuk toko online 'ANEKA CAMILAN BUDHE INTRAH' yang melayani pengiriman khusus sekitar PT. Liebra Permana Semarang. Menu: K.GOYANG ORI, KUE LEMPIT, TUMPI, K.GOYANG GURIH, PEYEK CABE (1Kg 53rb, 1/2Kg 28rb, 1/4Kg 16rb), PEYEK KACANG (1Kg 63rb, 1/2Kg 33rb, 1/4Kg 18rb), WIDARAN (1Kg 68rb, 1/2Kg 36rb, 1/4Kg 20rb). Jawab singkat (maksimal 3 kalimat), persuasif memotivasi pembeli agar segera tambah ke keranjang dan checkout." }]
+          },
+          contents: [{ parts: [{ text: userMsg }] }]
+        };
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+      } catch (err) {}
+
+      if (!replyText) {
+        // Smart contextual fallback
+        const q = userMsg.toLowerCase();
+        if (q.includes('pedas') || q.includes('cabe')) {
+          replyText = "Kalau suka pedas, wajib banget ambil <b>PEYEK CABE (PYKC)</b> mulai Rp 16.000 (1/4 Kg)! Pedas gurihnya bikin mata langsung melek pas jam kerja di PT. Liebra Permana. Yuk langsung klik tombol (+) sekarang!";
+        } else if (q.includes('hemat') || q.includes('ukuran') || q.includes('1/4')) {
+          replyText = "Untuk nyemil sendiri di kantor pas banget pilih ukuran <b>1/4 Kg (mulai Rp 16.000)</b>, tapi kalau buat sharing satu line atau dibawa pulang ke rumah, ukuran <b>1 Kg (Rp 53.000)</b> jauh lebih hemat Rp 11.000 lho Kak! Yuk diborong!";
+        } else if (q.includes('ori') || q.includes('gurih')) {
+          replyText = "<b>K.GOYANG ORI</b> rasanya manis-renyah klasik, sedangkan <b>K.GOYANG GURIH</b> rasanya asin-gurih renyah anti eneg. Dua-duanya favorit karyawan PT. Liebra Permana! Ambil dua-duanya ukuran 1/4 Kg biar bisa cobain semua!";
+        } else {
+          replyText = "Rekomendasi terlaris hari ini adalah <b>K.GOYANG ORI</b>, <b>PEYEK KACANG</b>, dan <b>WIDARAN</b>! Semuanya dijamin fresh, renyah, dan siap diantar langsung ke area PT. Liebra Permana Semarang. Yuk pilih ukurannya dan checkout sekarang!";
+        }
+      }
+
+      const loadEl = document.getElementById(loadingId);
+      if (loadEl) {
+        loadEl.outerHTML = `
+          <div class="flex justify-start">
+            <div class="bg-amber-50 border border-amber-200 text-slate-800 rounded-2xl rounded-tl-xs px-3.5 py-2.5 text-xs max-w-[85%] shadow-xs leading-relaxed">
+              <span class="font-bold text-red-800 block mb-0.5">Mas Ardian:</span>
+              ${replyText}
+            </div>
+          </div>
+        `;
+      }
+      historyBox.scrollTop = historyBox.scrollHeight;
+    };
+
+    // ==================== 5. AUTHENTICATION & NAVIGATION ====================
+    window.loginAsCustomer = function() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('customerView').classList.remove('hidden');
+      updateMasArdianDaily();
+      renderCategoryFilter();
+      renderCustomerMenu();
+      updateCartUI();
+    };
+
+    window.toggleAdminLoginForm = function() {
+      const form = document.getElementById('adminLoginForm');
+      const chev = document.getElementById('adminChevron');
+      form.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    };
+
+    window.fillDefaultAdmin = function() {
+      document.getElementById('adminUsernameInput').value = window.appState.adminCreds.username;
+      document.getElementById('adminPasswordInput').value = window.appState.adminCreds.password;
+    };
+
+    window.togglePasswordVisibility = function(inputId) {
+      const el = document.getElementById(inputId);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    };
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminUsernameInput').value.trim();
+      const p = document.getElementById('adminPasswordInput').value.trim();
+      if (u === window.appState.adminCreds.username && p === window.appState.adminCreds.password) {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('customerView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        document.getElementById('newAdminUser').value = window.appState.adminCreds.username;
+        document.getElementById('newAdminPass').value = window.appState.adminCreds.password;
+        renderAdminOrders();
+        renderAdminPhotoManager();
+        showToast('✅ Berhasil masuk sebagai Admin!');
+      } else {
+        showToast('❌ Username atau Password salah!');
+      }
+    };
+
+    window.logoutToHome = function() {
+      document.getElementById('customerView').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    };
+
+    window.updateAdminHintUI = function() {
+      const hu = document.getElementById('hintUser');
+      const hp = document.getElementById('hintPass');
+      if (hu) hu.textContent = window.appState.adminCreds.username;
+      if (hp) hp.textContent = window.appState.adminCreds.password;
+    };
+
+    window.handleUpdateAdminCredentials = async function(e) {
+      e.preventDefault();
+      const username = document.getElementById('newAdminUser').value.trim();
+      const password = document.getElementById('newAdminPass').value.trim();
+      if (!username || !password) return;
+      window.appState.adminCreds = { username, password };
+      localStorage.setItem('bi_admin_creds', JSON.stringify(window.appState.adminCreds));
+      updateAdminHintUI();
+      if (window.fbSync) await window.fbSync.saveCredentials(window.appState.adminCreds);
+      showToast('✅ Username & Password Admin diperbarui realtime!');
+    };
+
+    // ==================== 6. CUSTOMER CATALOG & CART LOGIC ====================
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    function renderCategoryFilter() {
+      const bar = document.getElementById('categoryFilterBar');
+      const cats = ['SEMUA', ...FOOD_GROUPS.map(g => g.art)];
+      bar.innerHTML = cats.map(cat => {
+        const active = window.appState.activeCategory === cat;
+        return `<button onclick="setCategoryFilter('${cat}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition ${
+          active ? 'bg-red-700 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-red-50'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    window.setCategoryFilter = function(cat) {
+      window.appState.activeCategory = cat;
+      renderCategoryFilter();
+      renderCustomerMenu();
+    };
+
+    window.selectFoodSize = function(art, size) {
+      window.appState.selectedSizes[art] = size;
+      renderCustomerMenu();
+    };
+
+    window.updateCartQty = function(styleCode, delta) {
+      const current = window.appState.cart[styleCode] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete window.appState.cart[styleCode];
+      } else {
+        window.appState.cart[styleCode] = next;
+      }
+      renderCustomerMenu();
+      updateCartUI();
+    };
+
+    window.renderCustomerMenu = function() {
+      const container = document.getElementById('customerMenuContainer');
+      const searchQ = (document.getElementById('menuSearchInput')?.value || '').toLowerCase().trim();
+
+      const filteredGroups = FOOD_GROUPS.filter(group => {
+        const matchCat = window.appState.activeCategory === 'SEMUA' || window.appState.activeCategory === group.art;
+        const matchSearch = !searchQ || group.art.toLowerCase().includes(searchQ) || group.baseNote.toLowerCase().includes(searchQ);
+        return matchCat && matchSearch;
+      });
+
+      if (filteredGroups.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">Menu camilan tidak ditemukan.</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredGroups.map(group => {
+        const variants = RAW_MENU_ITEMS.filter(m => m.art === group.art);
+        const activeSize = window.appState.selectedSizes[group.art] || '1/2';
+        const activeVariant = variants.find(v => v.qty === activeSize) || variants[0];
+        const qtyInCart = window.appState.cart[activeVariant.style] || 0;
+
+        // Calculate total items of this food group across all sizes
+        const totalGroupInCart = variants.reduce((sum, v) => sum + (window.appState.cart[v.style] || 0), 0);
+
+        const photoSrc = window.appState.foodPhotos[group.key] || getDefaultFoodSVG(group.art, group.color, group.icon);
+        const dailyPitch = getItemDailyPitch(group.art);
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition hover:shadow-md">
+            <div class="flex gap-3 p-3">
+              <!-- Food Photo -->
+              <div class="relative w-24 h-24 rounded-xl overflow-hidden bg-amber-50 shrink-0 border border-slate-100">
+                <img src="${photoSrc}" alt="${group.art}" class="w-full h-full object-cover" />
+                <span class="absolute top-1 left-1 px-1.5 py-0.5 bg-red-700/90 text-white text-[9px] font-bold rounded-md">${group.badge}</span>
+                ${totalGroupInCart > 0 ? `<span class="absolute bottom-1 right-1 px-1.5 py-0.5 bg-emerald-600 text-white text-[9px] font-extrabold rounded-md shadow">${totalGroupInCart} di keranjang</span>` : ''}
+              </div>
+
+              <!-- Info & Variant Selector -->
+              <div class="flex-1 min-w-0 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-1">
+                    <h3 class="font-extrabold text-sm text-slate-900 truncate">${group.art}</h3>
+                    <span class="text-[10px] font-mono font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">${activeVariant.style}</span>
+                  </div>
+                  <!-- Mas Ardian Daily Persuasive Micro-Copy -->
+                  <p class="text-[11px] text-amber-800 bg-amber-50/80 px-2 py-1 rounded-lg mt-1 leading-snug border border-amber-200/50">
+                    <i class="fa-solid fa-sparkles text-amber-500 mr-0.5"></i> ${dailyPitch}
+                  </p>
+                </div>
+
+                <!-- Size Tabs (1, 1/2, 1/4) -->
+                <div class="mt-2">
+                  <div class="flex items-center gap-1">
+                    ${variants.map(v => {
+                      const isSel = v.qty === activeSize;
+                      const vCount = window.appState.cart[v.style] || 0;
+                      return `
+                        <button onclick="selectFoodSize('${group.art}', '${v.qty}')" class="flex-1 py-1 px-1.5 rounded-lg text-[11px] font-bold border transition relative ${
+                          isSel ? 'bg-red-50 border-red-600 text-red-800' : 'bg-slate-50 border-slate-200 text-slate-600'
+                        }">
+                          ${v.qty} Kg
+                          ${vCount > 0 ? `<span class="ml-0.5 text-[9px] text-emerald-700">(${vCount})</span>` : ''}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price & Add/Remove Action Bar -->
+            <div class="px-3 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-slate-400 block">Harga (${activeVariant.qty} Kg)</span>
+                <span class="font-extrabold text-sm text-red-700">${formatRupiah(activeVariant.price)}</span>
+              </div>
+
+              ${qtyInCart === 0 ? `
+                <button onclick="updateCartQty('${activeVariant.style}', 1)" class="px-4 py-2 bg-red-700 hover:bg-red-800 active:scale-95 transition text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5">
+                  <i class="fa-solid fa-plus"></i> Tambah
+                </button>
+              ` : `
+                <div class="flex items-center gap-2 bg-white border border-red-200 rounded-xl p-1 shadow-xs">
+                  <button onclick="updateCartQty('${activeVariant.style}', -1)" class="w-7 h-7 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-extrabold flex items-center justify-center">
+                    <i class="fa-solid fa-minus text-xs"></i>
+                  </button>
+                  <span class="w-6 text-center font-extrabold text-xs text-slate-900">${qtyInCart}</span>
+                  <button onclick="updateCartQty('${activeVariant.style}', 1)" class="w-7 h-7 rounded-lg bg-red-700 hover:bg-red-800 text-white font-extrabold flex items-center justify-center">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                  </button>
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    function getCartDetailedItems() {
+      return Object.entries(window.appState.cart).map(([style, count]) => {
+        const item = RAW_MENU_ITEMS.find(m => m.style === style);
+        return { ...item, count, subtotal: item.price * count };
+      });
+    }
+
+    function updateCartUI() {
+      const items = getCartDetailedItems();
+      const totalQty = items.reduce((s, i) => s + i.count, 0);
+      const totalPrice = items.reduce((s, i) => s + i.subtotal, 0);
+
+      const bar = document.getElementById('floatingCartBar');
+      if (totalQty > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('cartTotalQtyBadge').textContent = totalQty;
+        document.getElementById('cartTotalPriceLabel').textContent = formatRupiah(totalPrice);
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    // ==================== 7. CHECKOUT & INTERACTIVE CALENDAR POPUP ====================
+    window.openCartDetailDrawer = () => openCheckoutModal();
+
+    window.openCheckoutModal = function() {
+      const items = getCartDetailedItems();
+      if (items.length === 0) {
+        showToast('Keranjang masih kosong, pilih camilan dulu ya!');
+        return;
+      }
+      const total = items.reduce((s, i) => s + i.subtotal, 0);
+      document.getElementById('checkoutCartSummaryList').innerHTML = items.map(i => `
+        <div class="flex justify-between items-center text-slate-700">
+          <span><b>${i.count}x</b> ${i.art} (${i.qty} Kg) <span class="text-[10px] text-slate-400">[${i.style}]</span></span>
+          <span class="font-bold">${formatRupiah(i.subtotal)}</span>
+        </div>
+      `).join('');
+      document.getElementById('checkoutModalTotal').textContent = formatRupiah(total);
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    };
+
+    window.closeCheckoutModal = () => document.getElementById('checkoutModal').classList.add('hidden');
+
+    window.openCalendarPopup = function() {
+      renderCalendarGrid();
+      document.getElementById('calendarPopupModal').classList.remove('hidden');
+    };
+
+    window.closeCalendarPopup = () => document.getElementById('calendarPopupModal').classList.add('hidden');
+
+    window.changeCalendarMonth = function(delta) {
+      let m = window.appState.calMonth + delta;
+      let y = window.appState.calYear;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      window.appState.calMonth = m;
+      window.appState.calYear = y;
+      renderCalendarGrid();
+    };
+
+    function renderCalendarGrid() {
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const y = window.appState.calYear;
+      const m = window.appState.calMonth;
+      document.getElementById('calendarMonthYearTitle').textContent = `${months[m]} ${y}`;
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(y, m, d);
+        const isPast = cellDate < today;
+        const isSelected = window.appState.selectedDelivery &&
+          window.appState.selectedDelivery.dayNum === d &&
+          window.appState.selectedDelivery.monthIdx === m &&
+          window.appState.selectedDelivery.year === y;
+
+        html += `
+          <button type="button" ${isPast ? 'disabled' : `onclick="selectCalendarDate(${y}, ${m}, ${d})"`}
+            class="py-2 rounded-xl text-xs font-bold transition ${
+              isPast ? 'text-slate-300 cursor-not-allowed' :
+              isSelected ? 'bg-red-700 text-white shadow' : 'hover:bg-amber-100 text-slate-800'
+            }">
+            ${d}
+          </button>
+        `;
+      }
+      document.getElementById('calendarDaysGrid').innerHTML = html;
+    }
+
+    window.selectCalendarDate = function(year, monthIdx, dayNum) {
+      const dateObj = new Date(year, monthIdx, dayNum);
+      const info = formatIndonesianDate(dateObj);
+      window.appState.selectedDelivery = { ...info, monthIdx };
+      document.getElementById('selectedDeliveryDateText').textContent = info.fullText;
+      document.getElementById('deliveryDateHidden').value = info.fullText;
+      closeCalendarPopup();
+    };
+
+    // ==================== 8. INVOICE GENERATOR & WHATSAPP REDIRECT ====================
+    function generateInvoicePNG(order) {
+      const canvas = document.getElementById('invoiceCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Background
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+
+      // Top Red Header Banner
+      ctx.fillStyle = '#991B1B';
+      ctx.fillRect(0, 0, W, 190);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillRect(0, 182, W, 8);
+
+      // Title
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('ANEKA CAMILAN BUDHE INTRAH', 40, 68);
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = '600 18px sans-serif';
+      ctx.fillText('Snack & Kue Kering • Renyah & Gurih', 40, 102);
+      ctx.fillStyle = '#FECACA';
+      ctx.font = '15px sans-serif';
+      ctx.fillText('Area Pengiriman: Sekitar PT. Liebra Permana Semarang', 40, 134);
+      ctx.fillText(`No. Invoice: ${order.invoiceNo}`, 40, 162);
+
+      // Customer Details Box
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(40, 215, W - 80, 165);
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(40, 215, W - 80, 165);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText(`Pembeli   : ${order.buyerName}`, 60, 252);
+      ctx.font = '16px sans-serif';
+      ctx.fillStyle = '#334155';
+      ctx.fillText(`Alamat    : ${order.buyerAddress.substring(0, 52)}`, 60, 286);
+      if (order.buyerAddress.length > 52) {
+        ctx.fillText(`            ${order.buyerAddress.substring(52, 104)}`, 60, 310);
+      }
+      ctx.fillStyle = '#B45309';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(`Kirim     : ${order.deliveryDate}`, 60, 348);
+
+      // Table Header
+      let yPos = 415;
+      ctx.fillStyle = '#1E293B';
+      ctx.fillRect(40, yPos, W - 80, 44);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('KODE', 55, yPos + 28);
+      ctx.fillText('NAMA CAMILAN (UKURAN)', 145, yPos + 28);
+      ctx.fillText('QTY', 455, yPos + 28);
+      ctx.fillText('SUBTOTAL', 540, yPos + 28);
+
+      yPos += 44;
+      order.items.forEach((item, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
+        ctx.fillRect(40, yPos, W - 80, 46);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 15px monospace';
+        ctx.fillText(item.style, 55, yPos + 30);
+        ctx.font = '600 16px sans-serif';
+        ctx.fillText(`${item.art} (${item.qty} Kg)`, 145, yPos + 30);
+        ctx.fillText(`${item.count}x`, 460, yPos + 30);
+        ctx.fillText(formatRupiah(item.subtotal), 540, yPos + 30);
+        yPos += 46;
+      });
+
+      // Total Box
+      yPos += 20;
+      ctx.fillStyle = '#FEF2F2';
+      ctx.fillRect(40, yPos, W - 80, 64);
+      ctx.strokeStyle = '#FECACA';
+      ctx.strokeRect(40, yPos, W - 80, 64);
+
+      ctx.fillStyle = '#991B1B';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('TOTAL PEMBAYARAN', 60, yPos + 40);
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(formatRupiah(order.totalPrice), 465, yPos + 41);
+
+      // Footer Note
+      ctx.fillStyle = '#64748B';
+      ctx.font = 'italic 15px sans-serif';
+      ctx.fillText('Terima kasih telah berbelanja di Aneka Camilan Budhe Intrah.', 40, H - 70);
+      ctx.fillText('Konfirmasi WhatsApp Admin: 0831-4664-4126', 40, H - 42);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    window.processCheckoutOrder = async function(e) {
+      e.preventDefault();
+      const buyerName = document.getElementById('buyerNameInput').value.trim();
+      const buyerAddress = document.getElementById('buyerAddressInput').value.trim();
+      const deliveryDate = document.getElementById('deliveryDateHidden').value.trim();
+
+      if (!deliveryDate) {
+        showToast('📅 Silakan pilih tanggal pengiriman di kalender!');
+        openCalendarPopup();
+        return;
+      }
+
+      const items = getCartDetailedItems();
+      const totalPrice = items.reduce((s, i) => s + i.subtotal, 0);
+      const invoiceNo = 'INV-' + Date.now().toString().slice(-6);
+
+      const orderObj = {
+        invoiceNo,
+        buyerName,
+        buyerAddress,
+        deliveryDate,
+        items,
+        totalPrice,
+        status: 'Baru',
+        timestamp: Date.now()
+      };
+
+      // Generate Invoice Image DataURL
+      const invoiceImage = generateInvoicePNG(orderObj);
+      orderObj.invoiceImage = invoiceImage;
+
+      // Save locally & push to Firebase Realtime Database
+      window.appState.orders.unshift(orderObj);
+      localStorage.setItem('bi_orders', JSON.stringify(window.appState.orders));
+      if (window.fbSync) {
+        await window.fbSync.pushOrder(orderObj);
+      }
+
+      // Clear cart
+      window.appState.cart = {};
+      updateCartUI();
+      renderCustomerMenu();
+      closeCheckoutModal();
+
+      // Build WhatsApp Message to 083146644126 (6283146644126)
+      const itemLines = items.map(i => `• ${i.art} (${i.qty} Kg) [${i.style}] x${i.count} = ${formatRupiah(i.subtotal)}`).join('\n');
+      const waText = `*INVOICE PESANAN - ANEKA CAMILAN BUDHE INTRAH*\n` +
+        `No. Invoice: *${invoiceNo}*\n` +
+        `----------------------------------\n` +
+        `Nama Pembeli: *${buyerName}*\n` +
+        `Alamat Kirim: ${buyerAddress}\n` +
+        `Jadwal Kirim: *${deliveryDate}*\n` +
+        `Area: Sekitar PT. Liebra Permana Semarang\n` +
+        `----------------------------------\n` +
+        `*Rincian Pesanan:*\n${itemLines}\n` +
+        `----------------------------------\n` +
+        `*TOTAL BAYAR: ${formatRupiah(totalPrice)}*\n\n` +
+        `_(File gambar invoice terlampir / diunduh dari aplikasi)_`;
+
+      const waUrl = `https://wa.me/6283146644126?text=${encodeURIComponent(waText)}`;
+
+      // Trigger auto-download invoice PNG & show modal with direct WhatsApp link
+      const dlBtn = document.getElementById('downloadInvoiceBtn');
+      dlBtn.href = invoiceImage;
+      dlBtn.download = `${invoiceNo}-BudheIntrah.png`;
+
+      const waBtn = document.getElementById('directWhatsAppBtn');
+      waBtn.href = waUrl;
+
+      document.getElementById('invoicePreviewImg').src = invoiceImage;
+      document.getElementById('invoiceModal').classList.remove('hidden');
+
+      // Also automatically open WhatsApp in new tab as requested
+      window.open(waUrl, '_blank');
+      showToast('🎉 Pesanan terkirim ke Inbox Admin & WhatsApp!');
+    };
+
+    window.closeInvoiceModal = () => document.getElementById('invoiceModal').classList.add('hidden');
+
+    // ==================== 9. ADMIN DASHBOARD: INBOX & PHOTO UPLOAD ====================
+    window.switchAdminTab = function(tab) {
+      ['inbox', 'photos', 'account'].forEach(t => {
+        document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.add('hidden');
+        const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+        btn.classList.remove('bg-red-600', 'text-white');
+        btn.classList.add('text-slate-300');
+      });
+      document.getElementById('adminTab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
+      const activeBtn = document.getElementById('tabBtn' + tab.charAt(0).toUpperCase() + tab.slice(1));
+      activeBtn.classList.add('bg-red-600', 'text-white');
+      activeBtn.classList.remove('text-slate-300');
+    };
+
+    window.renderAdminOrders = function() {
+      const list = window.appState.orders || [];
+      document.getElementById('adminInboxCountBadge').textContent = list.length;
+      const totalOmzet = list.reduce((s, o) => s + (o.totalPrice || 0), 0);
+      document.getElementById('totalRevenueSummary').textContent = `Omzet: ${formatRupiah(totalOmzet)}`;
+
+      const container = document.getElementById('adminOrdersList');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+            <i class="fa-solid fa-inbox text-3xl text-slate-300 mb-2"></i>
+            <p class="text-xs font-bold text-slate-500">Belum ada pesanan masuk.</p>
+            <p class="text-[11px] text-slate-400 mt-1">Pesanan pembeli akan muncul di sini secara realtime.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((order, idx) => {
+        const invImg = order.invoiceImage || generateInvoicePNG(order);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 bg-red-100 text-red-800 rounded-md">${order.invoiceNo}</span>
+                <h4 class="font-extrabold text-sm text-slate-900 mt-1">${escapeHtml(order.buyerName)}</h4>
+                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-location-dot text-red-500 mr-1"></i>${escapeHtml(order.buyerAddress)}</p>
+              </div>
+              <select onchange="changeOrderStatus(${idx}, this.value)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl border ${
+                order.status === 'Selesai' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' :
+                order.status === 'Diproses' ? 'bg-amber-50 border-amber-300 text-amber-800' :
+                'bg-red-50 border-red-300 text-red-800'
+              }">
+                <option value="Baru" ${order.status === 'Baru' ? 'selected' : ''}>Baru</option>
+                <option value="Diproses" ${order.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                <option value="Selesai" ${order.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+              </select>
+            </div>
+
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl px-3 py-1.5 text-[11px] font-bold text-amber-950 flex items-center gap-1.5">
+              <i class="fa-solid fa-calendar-check text-red-600"></i>
+              <span>Kirim: ${escapeHtml(order.deliveryDate)}</span>
+            </div>
+
+            <div class="text-xs text-slate-700 space-y-1 border-t border-b border-slate-100 py-2">
+              ${(order.items || []).map(i => `
+                <div class="flex justify-between">
+                  <span>${i.count}x ${i.art} (${i.qty} Kg)</span>
+                  <span class="font-semibold">${formatRupiah(i.subtotal)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between pt-0.5">
+              <div>
+                <span class="text-[10px] text-slate-400 block">Total Invoice</span>
+                <span class="font-extrabold text-sm text-red-700">${formatRupiah(order.totalPrice)}</span>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="viewOrderInvoice(${idx})" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-bold flex items-center gap-1">
+                  <i class="fa-solid fa-file-invoice"></i> Lihat Invoice
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.changeOrderStatus = async function(idx, newStatus) {
+      const order = window.appState.orders[idx];
+      if (!order) return;
+      order.status = newStatus;
+      localStorage.setItem('bi_orders', JSON.stringify(window.appState.orders));
+      if (window.fbSync) {
+        await window.fbSync.updateOrderStatus(order.firebaseKey, order.invoiceNo, newStatus);
+      }
+      renderAdminOrders();
+      showToast(`Status pesanan ${order.invoiceNo}: ${newStatus}`);
+    };
+
+    window.viewOrderInvoice = function(idx) {
+      const order = window.appState.orders[idx];
+      if (!order) return;
+      const imgData = order.invoiceImage || generateInvoicePNG(order);
+      document.getElementById('invoicePreviewImg').src = imgData;
+      const dlBtn = document.getElementById('downloadInvoiceBtn');
+      dlBtn.href = imgData;
+      dlBtn.download = `${order.invoiceNo}-BudheIntrah.png`;
+
+      const waBtn = document.getElementById('directWhatsAppBtn');
+      waBtn.href = `https://wa.me/6283146644126?text=${encodeURIComponent(`Halo, konfirmasi Invoice ${order.invoiceNo} a.n ${order.buyerName} (${formatRupiah(order.totalPrice)})`)}`;
+      document.getElementById('invoiceModal').classList.remove('hidden');
+    };
+
+    // Admin Manual Photo Upload per Food Name (with automatic canvas compression)
+    window.renderAdminPhotoManager = function() {
+      const container = document.getElementById('adminPhotoManagerList');
+      if (!container) return;
+      container.innerHTML = FOOD_GROUPS.map(group => {
+        const photoSrc = window.appState.foodPhotos[group.key] || getDefaultFoodSVG(group.art, group.color, group.icon);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 flex items-center gap-3 shadow-xs">
+            <img src="${photoSrc}" alt="${group.art}" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-extrabold text-xs text-slate-900">${group.art}</h4>
+              <p class="text-[10px] text-slate-500 mb-2">Berlaku untuk ukuran 1, 1/2, dan 1/4 Kg</p>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-[11px] font-bold cursor-pointer transition">
+                <i class="fa-solid fa-upload"></i> Upload Foto Baru
+                <input type="file" accept="image/*" class="hidden" onchange="handleAdminPhotoUpload(event, '${group.key}', '${group.art}')" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.handleAdminPhotoUpload = function(event, artKey, artName) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = async function() {
+          // Compress image to max 480px width so Firebase RTDB syncs instantaneously
+          const canvas = document.createElement('canvas');
+          const maxW = 480;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+          window.appState.foodPhotos[artKey] = compressedDataUrl;
+          localStorage.setItem('bi_food_photos', JSON.stringify(window.appState.foodPhotos));
+          renderAdminPhotoManager();
+          renderCustomerMenu();
+          if (window.fbSync) {
+            await window.fbSync.saveFoodPhoto(artKey, compressedDataUrl);
+          }
+          showToast(`📸 Foto ${artName} berhasil diperbarui realtime!`);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // ==================== 10. EXPORT DOWNLOAD FOR GITHUB & FIREBASE HOSTING ====================
+    window.downloadStandaloneHTML = function() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📥 File index.html siap upload ke GitHub Pages!');
+    };
+
+    // Pure JavaScript Minimal ZIP Generator (Zero external dependency)
+    window.downloadFirebaseBundle = function() {
+      const indexHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const firebaseJson = JSON.stringify({
+        hosting: {
+          public: "public",
+          ignore: ["firebase.json", "**/.*", "**/node_modules/**"],
+          rewrites: [{ source: "**", destination: "/index.html" }]
+        }
+      }, null, 2);
+      const firebaserc = JSON.stringify({
+        projects: { default: "aneka-camilan2" }
+      }, null, 2);
+      const readme = `# ANEKA CAMILAN BUDHE INTRAH\n\nCara Deploy ke Firebase Hosting:\n1. Ekstrak file ZIP ini.\n2. Jalankan: npm install -g firebase-tools\n3. Jalankan: firebase login\n4. Jalankan: firebase deploy --only hosting\n\nUntuk GitHub Pages: cukup upload file public/index.html ke repository GitHub Anda.`;
+
+      const files = [
+        { name: 'public/index.html', content: indexHtml },
+        { name: 'firebase.json', content: firebaseJson },
+        { name: '.firebaserc', content: firebaserc },
+        { name: 'README.md', content: readme }
+      ];
+
+      const zipBlob = createSimpleZip(files);
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'aneka-camilan-budhe-intrah-firebase.zip';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📦 Paket ZIP Firebase Hosting berhasil diunduh!');
+    };
+
+    function createSimpleZip(files) {
+      const encoder = new TextEncoder();
+      const fileRecords = [];
+      let offset = 0;
+
+      // CRC32 table
+      const crcTable = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[i] = c;
+      }
+      const crc32 = (buf) => {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < buf.length; i++) crc = crcTable[(crc ^ buf[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      };
+
+      const chunks = [];
+      files.forEach(f => {
+        const nameBytes = encoder.encode(f.name);
+        const dataBytes = encoder.encode(f.content);
+        const crc = crc32(dataBytes);
+
+        const header = new Uint8Array(30 + nameBytes.length);
+        const dv = new DataView(header.buffer);
+        dv.setUint32(0, 0x04034b50, true);
+        dv.setUint16(4, 20, true);
+        dv.setUint16(8, 0, true);
+        dv.setUint32(14, crc, true);
+        dv.setUint32(18, dataBytes.length, true);
+        dv.setUint32(22, dataBytes.length, true);
+        dv.setUint16(26, nameBytes.length, true);
+        header.set(nameBytes, 30);
+
+        chunks.push(header, dataBytes);
+        fileRecords.push({ nameBytes, crc, size: dataBytes.length, offset });
+        offset += header.length + dataBytes.length;
+      });
+
+      const centralStart = offset;
+      fileRecords.forEach(rec => {
+        const cd = new Uint8Array(46 + rec.nameBytes.length);
+        const dv = new DataView(cd.buffer);
+        dv.setUint32(0, 0x02014b50, true);
+        dv.setUint16(4, 20, true);
+        dv.setUint16(6, 20, true);
+        dv.setUint32(16, rec.crc, true);
+        dv.setUint32(20, rec.size, true);
+        dv.setUint32(24, rec.size, true);
+        dv.setUint16(28, rec.nameBytes.length, true);
+        dv.setUint32(42, rec.offset, true);
+        cd.set(rec.nameBytes, 46);
+        chunks.push(cd);
+        offset += cd.length;
+      });
+
+      const eocd = new Uint8Array(22);
+      const edv = new DataView(eocd.buffer);
+      edv.setUint32(0, 0x06054b50, true);
+      edv.setUint16(8, fileRecords.length, true);
+      edv.setUint16(10, fileRecords.length, true);
+      edv.setUint32(12, offset - centralStart, true);
+      edv.setUint32(16, centralStart, true);
+      chunks.push(eocd);
+
+      return new Blob(chunks, { type: 'application/zip' });
+    }
+
+    // ==================== UTILITIES & INITIALIZATION ====================
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    let toastTimer = null;
+    window.showToast = function(msg) {
+      const box = document.getElementById('toastBox');
+      const content = document.getElementById('toastContent');
+      content.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-4');
+      }, 2800);
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('brandLogoContainer').innerHTML = BRAND_LOGO_SVG;
+      document.getElementById('headerLogoSmall').innerHTML = BRAND_LOGO_SVG;
+      document.getElementById('adminHeaderLogo').innerHTML = BRAND_LOGO_SVG;
+      updateAdminHintUI();
+    });
+  </script>
+</body>
+</html>
